@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Cá Nhân</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style/header.css">
+    <style>
+        :root {
+            --primary-color: #1877f2;
+            --secondary-color: #f0f2f5;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            padding-top: 20px;
+            padding-bottom: 50px;
+        }
+        
+        
+        
+        /* Phần nội dung chính */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .left-column {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .right-column {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .info-card, .post-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .info-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: var(--primary-color);
+        }
+        
+        /* Post styling */
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+        }
+        
+        .post-author {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .post-time {
+            font-size: 14px;
+            color: #65676b;
+        }
+        
+        .post-content {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .post-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            max-height: 400px;
+            object-fit: cover;
+        }
+        
+        .post-actions {
+            display: flex;
+            border-top: 1px solid #eaeaea;
+            padding-top: 12px;
+        }
+        
+        .post-action {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: #65676b;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .post-action:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Upload buttons */
+        .upload-btn {
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s;
+        }
+        
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cover-photo-container {
+                height: 250px;
+            }
+            
+            .profile-avatar {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .avatar-container {
+                bottom: -60px;
+                left: 20px;
+            }
+            
+            .profile-info {
+                padding: 70px 20px 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .cover-photo-container {
+                height: 200px;
+            }
+            
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .avatar-container {
+                bottom: -50px;
+                left: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header với hình nền và avatar -->
+        <div class="profile-header">
+            <div class="cover-photo-container">
+                <img id="cover-photo" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Hình nền" class="cover-photo">
+            </div>
+            
+            <div class="d-flex info-container">
+                <div class="avatar-container ms-4">
+                    <img id="profile-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Avatar" class="profile-avatar">
+                </div>
+                
+                <div class="profile-info">
+                    <h1 class="profile-name" id="profile-name">Nguyễn Văn A</h1>
+                    <p class="profile-title" id="profile-title">Lập trình viên Full-stack</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thanh điều hướng -->
+         <div>
+            <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Bài viết</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Giới thiệu</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Link</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+            </li>
+            </ul>
+         </div>
+        
+        <!-- Nội dung chính -->
+        <div class="main-content">
+            <!-- Cột trái: Thông tin cá nhân -->
+            <div class="left-column">
+                <div class="info-card">
+                    <h3 class="card-title">Giới thiệu</h3>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Công việc</div>
+                            <div id="work-info">Công ty Công nghệ ABC</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Học vấn</div>
+                            <div id="education-info">Đại học Bách Khoa Hà Nội</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Thành phố</div>
+                            <div id="city-info">Hà Nội, Việt Nam</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Đến từ</div>
+                            <div id="hometown-info">Hải Phòng</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Mối quan hệ</div>
+                            <div id="relationship-info">Độc thân</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-outline-primary w-100 mt-2" onclick="editIntro()">
+                        <i class="fas fa-edit me-1"></i> Chỉnh sửa chi tiết
+                    </button>
+                </div>
+                
+                <div class="info-card">
+                    <h3 class="card-title">Bạn bè</h3>
+                    <p>320 người bạn</p>
+                    <div class="row row-cols-3 g-2">
+                        <div class="col">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="img-fluid rounded" alt="Bạn">
+                        </div>
+                        <div class="col">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="img-fluid rounded" alt="Bạn">
+                        </div>
+                        <div class="col">
+                            <img src="https://randomuser.me/api/portraits/men/65.jpg" class="img-fluid rounded" alt="Bạn">
+                        </div>
+                        <div class="col">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="img-fluid rounded" alt="Bạn">
+                        </div>
+                        <div class="col">
+                            <img src="https://randomuser.me/api/portraits/men/76.jpg" class="img-fluid rounded" alt="Bạn">
+                        </div>
+                        <div class="col">
+                            <img src="https://randomuser.me/api/portraits/women/12.jpg" class="img-fluid rounded" alt="Bạn">
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-primary w-100 mt-3">Xem tất cả bạn bè</button>
+                </div>
+            </div>
+            
+            <!-- Cột phải: Bài viết và hoạt động -->
+            <div class="right-column">
+                <!-- Tạo bài viết mới -->
+                <div class="info-card">
+                    <div class="d-flex align-items-center mb-3">
+                        <img id="post-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Avatar" class="post-avatar">
+                        <div class="flex-grow-1">
+                            <textarea id="new-post-content" class="form-control" rows="2" placeholder="Bạn đang nghĩ gì?"></textarea>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-outline-secondary">
+                            <i class="fas fa-image text-success"></i> Ảnh/Video
+                        </button>
+                        <button class="btn btn-primary" onclick="createNewPost()">Đăng</button>
+                    </div>
+                </div>
+                
+                <!-- Bài viết -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Avatar" class="post-avatar">
+                        <div>
+                            <div class="post-author">Nguyễn Văn A</div>
+                            <div class="post-time">2 giờ trước • <i class="fas fa-globe-asia"></i></div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        Hôm nay tôi đã hoàn thành dự án mới sử dụng React và Node.js. Thật là một trải nghiệm tuyệt vời! #coding #webdevelopment
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Bài viết" class="post-image">
+                    <div class="post-actions">
+                        <div class="post-action">
+                            <i class="fas fa-thumbs-up me-1"></i> Thích
+                        </div>
+                        <div class="post-action">
+                            <i class="fas fa-comment me-1"></i> Bình luận
+                        </div>
+                        <div class="post-action">
+                            <i class="fas fa-share me-1"></i> Chia sẻ
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="post-card">
+                    <div class="post-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Avatar" class="post-avatar">
+                        <div>
+                            <div class="post-author">Nguyễn Văn A</div>
+                            <div class="post-time">1 tuần trước • <i class="fas fa-globe-asia"></i></div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        Chuyến đi Đà Nẵng vừa rồi thật tuyệt vời! Biển Mỹ Khê đẹp không thể tả. Mọi người nên đến đây ít nhất một lần trong đời.
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Bài viết" class="post-image">
+                    <div class="post-actions">
+                        <div class="post-action">
+                            <i class="fas fa-thumbs-up me-1"></i> Thích
+                        </div>
+                        <div class="post-action">
+                            <i class="fas fa-comment me-1"></i> Bình luận
+                        </div>
+                        <div class="post-action">
+                            <i class="fas fa-share me-1"></i> Chia sẻ
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS và dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>
